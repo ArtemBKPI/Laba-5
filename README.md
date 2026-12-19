@@ -38,5 +38,6 @@
 
 # Результат
 
-<img width="361" height="423" alt="image" src="https://github.com/user-attachments/assets/192520f4-0959-4bd5-aac4-45fa1be09ec6" />
+<img width="353" height="431" alt="image" src="https://github.com/user-attachments/assets/5c53c8e1-48b1-4399-b83c-d041bc1916b5" />
+
 
