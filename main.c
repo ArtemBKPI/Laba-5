@@ -3,12 +3,12 @@
 #include <math.h>
 #include <string.h>
 
-//  функція з лабараторної 1 (варіант 1)
+//  С„СѓРЅРєС†С–СЏ Р· Р»Р°Р±Р°СЂР°С‚РѕСЂРЅРѕС— 1 (РІР°СЂС–Р°РЅС‚ 1)
 double f(double x) {
     return pow(x, 4) - 5 * pow(x, 3) - 0.25 * pow(x, 2) + 2;
 }
 
-// Функція зчитування вхідних даних з текстового файлу
+// Р¤СѓРЅРєС†С–СЏ Р·С‡РёС‚СѓРІР°РЅРЅСЏ РІС…С–РґРЅРёС… РґР°РЅРёС… Р· С‚РµРєСЃС‚РѕРІРѕРіРѕ С„Р°Р№Р»Сѓ
 int readInputFile(const char *filename, double *X1, double *X2, unsigned int *N, double *delta, char *group, char *student) {
     FILE *fin = fopen(filename, "r");
     if (fin == NULL) {
@@ -21,10 +21,10 @@ int readInputFile(const char *filename, double *X1, double *X2, unsigned int *N,
     fscanf(fin, "%u", N);
     fscanf(fin, "%lf", delta);
 
-    // Зчитування рядків
+    // Р—С‡РёС‚СѓРІР°РЅРЅСЏ СЂСЏРґРєС–РІ
     fgetc(fin);
     fgets(group, 50, fin);
-    group[strcspn(group, "\r\n")] = 0; // Видалення символу переносу рядка
+    group[strcspn(group, "\r\n")] = 0; 
 
     fgets(student, 100, fin);
     student[strcspn(student, "\r\n")] = 0;
@@ -33,7 +33,7 @@ int readInputFile(const char *filename, double *X1, double *X2, unsigned int *N,
     return 1;
 }
 
-// Функція запису результатів табулювання у вихідний текстовий файл
+// Р¤СѓРЅРєС†С–СЏ Р·Р°РїРёСЃСѓ СЂРµР·СѓР»СЊС‚Р°С‚С–РІ С‚Р°Р±СѓР»СЋРІР°РЅРЅСЏ Сѓ РІРёС…С–РґРЅРёР№ С‚РµРєСЃС‚РѕРІРёР№ С„Р°Р№Р»
 void writeTextFile(const char *filename, double X1, double X2, unsigned int N, double delta, const char *group, const char *student) {
     FILE *fout = fopen(filename, "w");
     if (fout == NULL) {
@@ -63,7 +63,7 @@ void writeTextFile(const char *filename, double X1, double X2, unsigned int N, d
     printf("Tekstovyy fail '%s' uspishno stvoreno.\n", filename);
 }
 
-// Функція запису кількості точок та пар (x, f(x)) у бінарний файл
+// Р¤СѓРЅРєС†С–СЏ Р·Р°РїРёСЃСѓ РєС–Р»СЊРєРѕСЃС‚С– С‚РѕС‡РѕРє С‚Р° РїР°СЂ (x, f(x)) Сѓ Р±С–РЅР°СЂРЅРёР№ С„Р°Р№Р»
 void writeBinaryFile(const char *filename, double X1, unsigned int N, double delta) {
     FILE *fbin = fopen(filename, "wb");
     if (fbin == NULL) {
@@ -74,7 +74,7 @@ void writeBinaryFile(const char *filename, double X1, unsigned int N, double del
 
     fwrite(&N, sizeof(unsigned int), 1, fbin);
 
-    // Послідовне записування пари (x, f(x)) типу double
+    // РџРѕСЃР»С–РґРѕРІРЅРµ Р·Р°РїРёСЃСѓРІР°РЅРЅСЏ РїР°СЂРё (x, f(x)) С‚РёРїСѓ double
     double x = X1;
     for (unsigned int i = 0; i < N; i++) {
         double y = f(x);
@@ -87,7 +87,7 @@ void writeBinaryFile(const char *filename, double X1, unsigned int N, double del
     printf("Binarnyy fail '%s' uspishno stvoreno.\n", filename);
 }
 
-// Функція зчитування з бінарного файлу в динамічний масив та виведення на екран
+// Р¤СѓРЅРєС†С–СЏ Р·С‡РёС‚СѓРІР°РЅРЅСЏ Р· Р±С–РЅР°СЂРЅРѕРіРѕ С„Р°Р№Р»Сѓ РІ РґРёРЅР°РјС–С‡РЅРёР№ РјР°СЃРёРІ С‚Р° РІРёРІРµРґРµРЅРЅСЏ РЅР° РµРєСЂР°РЅ
 void readAndPrintBinaryFile(const char *filename) {
     FILE *fbin = fopen(filename, "rb");
     if (fbin == NULL) {
@@ -96,10 +96,10 @@ void readAndPrintBinaryFile(const char *filename) {
     }
 
     unsigned int N = 0;
-    // Зчитування першого значення — кількість рядків таблиці
+    // Р—С‡РёС‚СѓРІР°РЅРЅСЏ РїРµСЂС€РѕРіРѕ Р·РЅР°С‡РµРЅРЅСЏ вЂ” РєС–Р»СЊРєС–СЃС‚СЊ СЂСЏРґРєС–РІ С‚Р°Р±Р»РёС†С–
     fread(&N, sizeof(unsigned int), 1, fbin);
 
-    // Виділення динамічного масиву розміром 2*N елементів типу double
+    // Р’РёРґС–Р»РµРЅРЅСЏ РґРёРЅР°РјС–С‡РЅРѕРіРѕ РјР°СЃРёРІСѓ СЂРѕР·РјС–СЂРѕРј 2*N РµР»РµРјРµРЅС‚С–РІ С‚РёРїСѓ double
     double *data = (double *)malloc(2 * N * sizeof(double));
     if (data == NULL) {
         printf("Pomylka vydilennya pamati!\n");
@@ -107,11 +107,11 @@ void readAndPrintBinaryFile(const char *filename) {
         return;
     }
 
-    // Зчитування всіч 2*N чисел у динамічний масив
+    // Р—С‡РёС‚СѓРІР°РЅРЅСЏ РІСЃС–С‡ 2*N С‡РёСЃРµР» Сѓ РґРёРЅР°РјС–С‡РЅРёР№ РјР°СЃРёРІ
     fread(data, sizeof(double), 2 * N, fbin);
     fclose(fbin);
 
-    // Вивід таблиці
+    // Р’РёРІС–Рґ С‚Р°Р±Р»РёС†С–
     printf("\nDani, zchytani z binarnoho failu (N = %u):\n", N);
     printf("+----------+------------+----------+\n");
     printf("|  Tochka  |     X      |   F(X)   |\n");
@@ -124,7 +124,7 @@ void readAndPrintBinaryFile(const char *filename) {
         printf("+----------+------------+----------+\n");
     }
 
-    // Звільнення динамічної пам'яті
+    // Р—РІС–Р»СЊРЅРµРЅРЅСЏ РґРёРЅР°РјС–С‡РЅРѕС— РїР°Рј'СЏС‚С–
     free(data);
 }
 
@@ -134,18 +134,18 @@ int main() {
     char group[50];
     char student[100];
 
-    // 1: Зчитування даних із вхідного текстового файлу.
+    // 1: Р—С‡РёС‚СѓРІР°РЅРЅСЏ РґР°РЅРёС… С–Р· РІС…С–РґРЅРѕРіРѕ С‚РµРєСЃС‚РѕРІРѕРіРѕ С„Р°Р№Р»Сѓ.
     if (!readInputFile("input.txt", &X1, &X2, &N, &delta, group, student)) {
-        return 1; // Завершуємо роботу, якщо файл не знайдено
+        return 1; // Г‡Г ГўГҐГ°ГёГіВєГ¬Г® Г°Г®ГЎГ®ГІГі, ГїГЄГ№Г® ГґГ Г©Г« Г­ГҐ Г§Г­Г Г©Г¤ГҐГ­Г®
     }
 
-    // 2: Запис таблиці, групи та прізвища у текстовий файл.
+  // 2: Р—Р°РїРёСЃ С‚Р°Р±Р»РёС†С–, РіСЂСѓРїРё С‚Р° РїСЂС–Р·РІРёС‰Р° Сѓ С‚РµРєСЃС‚РѕРІРёР№ С„Р°Р№Р».
     writeTextFile("output.txt", X1, X2, N, delta, group, student);
 
-    // 3: Запис кількості точок та значень у бінарний файл.
+   // 3: Р—Р°РїРёСЃ РєС–Р»СЊРєРѕСЃС‚С– С‚РѕС‡РѕРє С‚Р° Р·РЅР°С‡РµРЅСЊ Сѓ Р±С–РЅР°СЂРЅРёР№ С„Р°Р№Р».
     writeBinaryFile("data.bin", X1, N, delta);
 
-    // 4: Читання з бінарного файлу в динамічний масив та вивід на екран.
+    // 4: Р§РёС‚Р°РЅРЅСЏ Р· Р±С–РЅР°СЂРЅРѕРіРѕ С„Р°Р№Р»Сѓ РІ РґРёРЅР°РјС–С‡РЅРёР№ РјР°СЃРёРІ С‚Р° РІРёРІС–Рґ РЅР° РµРєСЂР°РЅ.
     readAndPrintBinaryFile("data.bin");
 
     return 0;
